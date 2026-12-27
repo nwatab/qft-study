@@ -687,6 +687,77 @@ $`\lvert S_3 \rvert = 6`$ とする。内積は $`3 \times 3 = 9`$ 通りある�
 
 **まとめ**：$`Z_3`$ と同じく、内積の表は単位行列になり、3つの既約表現の指標は直交している。
 
+### [定理] 指標による重複度の計算
+$`G`$ を有限群、$`D`$ を $`G`$ の表現とし、$`D \simeq \bigoplus_a m_a D_a`$ と既約分解する。$`D_a`$ はどの2つも同値でない既約表現、$`m_a`$ は $`D_a`$ が現れる回数（重複度）である。このとき
+
+```math
+m_a = \langle \chi_a, \chi_D \rangle = \frac{1}{\lvert G \rvert} \sum_{g \in G} \chi_a(g)^* \, \chi_D(g)
+```
+
+証明：直和の指標は和なので $`\chi_D = \sum_b m_b \chi_b`$。[定理] 既約表現の指標の直交性 より
+
+```math
+\langle \chi_a, \chi_D \rangle = \sum_b m_b \langle \chi_a, \chi_b \rangle = m_a
+```
+
+### [例] $`Z_3`$ の正則表現の重複度
+$`D`$ を [例] $`Z_3`$ の正則表現 とする。既約表現の指標は [例] $`Z_3`$ の指標の直交性 の表から再掲する。
+
+表：$`Z_3`$ の正則表現と既約表現の指標
+
+| $`g`$ | $`D(g)`$ | $`\chi_D(g)`$ | $`\chi_1(g)`$ | $`\chi_2(g)`$ | $`\chi_3(g)`$ |
+|:-:|:-:|:-:|:-:|:-:|:-:|
+| $`e`$ | $`\begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}`$ | $`3`$ | $`1`$ | $`1`$ | $`1`$ |
+| $`a`$ | $`\begin{pmatrix} 0 & 0 & 1 \\ 1 & 0 & 0 \\ 0 & 1 & 0 \end{pmatrix}`$ | $`0`$ | $`1`$ | $`\omega`$ | $`\omega^2`$ |
+| $`b`$ | $`\begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 1 & 0 & 0 \end{pmatrix}`$ | $`0`$ | $`1`$ | $`\omega^2`$ | $`\omega`$ |
+
+```math
+\begin{aligned}
+m_1 &= \tfrac{1}{3}(1 \cdot 3 + 1 \cdot 0 + 1 \cdot 0) = 1 \\
+m_2 &= \tfrac{1}{3}(1 \cdot 3 + \omega^* \cdot 0 + (\omega^2)^* \cdot 0) = 1 \\
+m_3 &= \tfrac{1}{3}(1 \cdot 3 + (\omega^2)^* \cdot 0 + \omega^* \cdot 0) = 1
+\end{aligned}
+```
+
+したがって $`D \simeq D_1 \oplus D_2 \oplus D_3`$。
+
+### [例] $`S_3`$ の置換表現の重複度
+$`D = D_{\mathrm{perm}}`$ を、$`\lbrace 1, 2, 3 \rbrace`$ への作用の置換表現（[例] $`S_3`$ の表現とその規約分解 の #2）とする。$`D_{\mathbf{2}}`$ は、$`D_{\mathbf{2}}(a_1)`$ が対角になる基底で書く。$`\omega = e^{2\pi i/3}`$。
+
+表：$`S_3`$ の置換表現と既約表現
+
+| $`g`$ | $`D(g)`$ | $`D_{\mathbf{1}}(g)`$ | $`D_{\mathbf{1}'}(g)`$ | $`D_{\mathbf{2}}(g)`$ |
+|:-:|:-:|:-:|:-:|:-:|
+| $`e`$ | $`\begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}`$ | $`1`$ | $`1`$ | $`\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}`$ |
+| $`a_1 = (1,2,3)`$ | $`\begin{pmatrix} 0 & 0 & 1 \\ 1 & 0 & 0 \\ 0 & 1 & 0 \end{pmatrix}`$ | $`1`$ | $`1`$ | $`\begin{pmatrix} \omega & 0 \\ 0 & \omega^2 \end{pmatrix}`$ |
+| $`a_2 = (3,2,1)`$ | $`\begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 1 & 0 & 0 \end{pmatrix}`$ | $`1`$ | $`1`$ | $`\begin{pmatrix} \omega^2 & 0 \\ 0 & \omega \end{pmatrix}`$ |
+| $`a_3 = (1,2)`$ | $`\begin{pmatrix} 0 & 1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 1 \end{pmatrix}`$ | $`1`$ | $`-1`$ | $`\begin{pmatrix} 0 & \omega \\ \omega^2 & 0 \end{pmatrix}`$ |
+| $`a_4 = (2,3)`$ | $`\begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & 1 \\ 0 & 1 & 0 \end{pmatrix}`$ | $`1`$ | $`-1`$ | $`\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}`$ |
+| $`a_5 = (3,1)`$ | $`\begin{pmatrix} 0 & 0 & 1 \\ 0 & 1 & 0 \\ 1 & 0 & 0 \end{pmatrix}`$ | $`1`$ | $`-1`$ | $`\begin{pmatrix} 0 & \omega^2 \\ \omega & 0 \end{pmatrix}`$ |
+
+**注意**：この $`D_{\mathbf{2}}`$ は、[例] $`S_3`$ の $`\mathbb{C}^2`$ 上の表現 の実行列と同値である。基底が違うので行列は違うが、指標は同じになる。
+
+表：$`S_3`$ の置換表現と既約表現の指標
+
+| $`g`$ | $`\chi_D(g)`$ | $`\chi_{\mathbf{1}}(g)`$ | $`\chi_{\mathbf{1}'}(g)`$ | $`\chi_{\mathbf{2}}(g)`$ |
+|:-:|:-:|:-:|:-:|:-:|
+| $`e`$ | $`3`$ | $`1`$ | $`1`$ | $`2`$ |
+| $`a_1`$ | $`0`$ | $`1`$ | $`1`$ | $`-1`$ |
+| $`a_2`$ | $`0`$ | $`1`$ | $`1`$ | $`-1`$ |
+| $`a_3`$ | $`1`$ | $`1`$ | $`-1`$ | $`0`$ |
+| $`a_4`$ | $`1`$ | $`1`$ | $`-1`$ | $`0`$ |
+| $`a_5`$ | $`1`$ | $`1`$ | $`-1`$ | $`0`$ |
+
+```math
+\begin{aligned}
+m_{\mathbf{1}} &= \tfrac{1}{6}(3 + 0 + 0 + 1 + 1 + 1) = 1 \\
+m_{\mathbf{1}'} &= \tfrac{1}{6}(3 + 0 + 0 - 1 - 1 - 1) = 0 \\
+m_{\mathbf{2}} &= \tfrac{1}{6}(6 + 0 + 0 + 0 + 0 + 0) = 1
+\end{aligned}
+```
+
+したがって $`D \simeq \mathbf{1} \oplus \mathbf{2}`$。
+
 ### [例] 正三角形のバネ系の変位
 Georgi 1.16 の例。同じ質量の3つのブロックが、同じバネで正三角形につながっている。ブロックは平面上を摩擦なく動く。ブロックのサイト $`1, 2, 3`$ は、[例] $`S_3`$ の $`\mathbb{C}^2`$ 上の表現 の頂点 $`v_1, v_2, v_3`$（角度 $`30^\circ, 150^\circ, 270^\circ`$）に置く。
 
